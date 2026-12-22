@@ -49,6 +49,7 @@ static void bands() {
   CHECK(bandForHz(4000000).meters == 0);
   CHECK(bandForHz(144174000).meters == 0);
   CHECK(bandForMeters(40).pwm == 95);
+  CHECK(bandForMeters(30).pwm == 128);
   CHECK(bandForMeters(2).meters == 0);
 }
 

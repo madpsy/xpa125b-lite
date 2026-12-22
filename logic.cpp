@@ -5,9 +5,10 @@
 
 namespace logic {
 
-// The PWM values of the original controller (d1mini-amp-controller), measured for the XPA125B through its RC filter.
+// The PWM values of the original controller (d1mini-amp-controller), measured for the XPA125B through its RC filter,
+// except 30 m: raised from 120 towards the amp's nominal 1.15 V, as it sat close to the 40 m threshold.
 const Band BANDS[] = {
-    {160, 5}, {80, 40}, {60, 70}, {40, 95}, {30, 120}, {20, 150},
+    {160, 5}, {80, 40}, {60, 70}, {40, 95}, {30, 128}, {20, 150},
     {17, 180}, {15, 210}, {12, 230}, {11, 255}, {10, 255}, {6, 255},
 };
 const size_t BAND_COUNT = sizeof(BANDS) / sizeof(BANDS[0]);
