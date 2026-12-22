@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1100" height="600" fill="#ffffff"/>
+<style>.w{stroke:#222;stroke-width:2;fill:none}.box{fill:#f6f8fa;stroke:#57606a;stroke-width:2}.t{font-weight:bold;font-size:16px}.s{fill:#57606a;font-size:12px}.v{font-size:12px}.warn{fill:#cf222e;font-size:11px}.pin{fill:#222}.net{font-weight:bold;font-size:12px}</style>
+<rect x="20" y="50" width="230" height="400" rx="8" class="box"/>
+<text x="135" y="80" class="t" text-anchor="middle">Hermes-Lite 2</text>
+<text x="135" y="98" class="s" text-anchor="middle">(the radio)</text>
+<text x="34" y="128" class="net" text-anchor="start">EXTTR phono (rear)</text>
+<text x="238" y="149" class="v" text-anchor="end">centre: pulled low on TX</text>
+<circle cx="250" cy="145" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="238" y="179" class="v" text-anchor="end">shell: GND</text>
+<circle cx="250" cy="175" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline class="w" points="250,175 285,175 285,190"/>
+<polyline class="w" points="274,190 296,190"/>
+<polyline class="w" points="278,195 292,195"/>
+<polyline class="w" points="282,200 288,200"/>
+<text x="34" y="250" class="net" text-anchor="start">DB1 header</text>
+<text x="238" y="279" class="v" text-anchor="end">3  TXD UART (2.5 V)</text>
+<circle cx="250" cy="275" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="238" y="309" class="v" text-anchor="end">13  GND</text>
+<circle cx="250" cy="305" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline class="w" points="250,305 285,305 285,322"/>
+<polyline class="w" points="274,322 296,322"/>
+<polyline class="w" points="278,327 292,327"/>
+<polyline class="w" points="282,332 288,332"/>
+<text x="34" y="370" class="s" text-anchor="start">FA…; frequency frames,</text>
+<text x="34" y="386" class="s" text-anchor="start">9600 baud, straight to D6</text>
+<text x="34" y="416" class="s" text-anchor="start">Hermes mode: TX line + UART</text>
+<text x="34" y="432" class="s" text-anchor="start">rigctl hybrid / manual: TX line</text>
+<polyline class="w" points="250,145 302,145"/>
+<polyline class="w" points="302,136 302,154"/>
+<polygon points="302,145 318,136 318,154" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline class="w" points="318,145 470,145"/>
+<text x="310" y="128" class="v" text-anchor="middle">DS1 BAT85</text>
+<circle cx="370" cy="145" r="3.5" class="pin"/>
+<polyline class="w" points="370,145 370,126"/>
+<rect x="363" y="90" width="14" height="36" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="382" y="112" class="v" text-anchor="start">R1 10 kΩ</text>
+<polyline class="w" points="370,90 370,76"/>
+<text x="370" y="70" class="net" text-anchor="middle">3V3</text>
+<polyline class="w" points="250,275 360,275 360,235 470,235"/>
+<rect x="470" y="50" width="200" height="400" rx="8" class="box"/>
+<text x="570" y="80" class="t" text-anchor="middle">WeMos D1 Mini</text>
+<text x="570" y="98" class="s" text-anchor="middle">(ESP8266)</text>
+<circle cx="470" cy="145" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="482" y="149" class="v" text-anchor="start">D3 · GPIO0</text>
+<circle cx="470" cy="235" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="482" y="239" class="v" text-anchor="start">D6 · GPIO12</text>
+<circle cx="470" cy="370" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="482" y="374" class="v" text-anchor="start">3V3</text>
+<circle cx="470" cy="410" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="482" y="414" class="v" text-anchor="start">GND</text>
+<polyline class="w" points="470,370 445,370"/>
+<text x="440" y="374" class="net" text-anchor="end">3V3</text>
+<polyline class="w" points="470,410 440,410 440,424"/>
+<polyline class="w" points="429,424 451,424"/>
+<polyline class="w" points="433,429 447,429"/>
+<polyline class="w" points="437,434 443,434"/>
+<circle cx="670" cy="165" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="658" y="169" class="v" text-anchor="end">GPIO5 · D1</text>
+<circle cx="670" cy="320" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="658" y="324" class="v" text-anchor="end">GPIO4 · D2</text>
+<circle cx="670" cy="410" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="658" y="414" class="v" text-anchor="end">USB</text>
+<polyline class="w" points="670,410 700,410"/>
+<text x="706" y="414" class="s" text-anchor="start">power, programming</text>
+<polyline class="w" points="670,165 700,165"/>
+<rect x="700" y="158" width="40" height="14" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="720" y="153" class="v" text-anchor="middle">R4 2.2 kΩ</text>
+<polyline class="w" points="740,165 809,165"/>
+<circle cx="770" cy="165" r="3.5" class="pin"/>
+<polyline class="w" points="770,165 770,180"/>
+<rect x="763" y="180" width="14" height="36" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="758" y="202" class="v" text-anchor="end">R5 10 kΩ</text>
+<polyline class="w" points="770,216 770,236"/>
+<polyline class="w" points="759,236 781,236"/>
+<polyline class="w" points="763,241 777,241"/>
+<polyline class="w" points="767,246 773,246"/>
+<circle cx="815" cy="165" r="19" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline class="w" points="809,154 809,176"/>
+<polyline class="w" points="809,160 823,149"/>
+<polyline class="w" points="809,170 823,181"/>
+<polygon points="823,181 814,179 819,173" fill="#222"/>
+<text x="839" y="170" class="v" text-anchor="start">Q1</text>
+<polyline class="w" points="823,149 823,130 900,130"/>
+<polyline class="w" points="823,181 823,236"/>
+<polyline class="w" points="812,236 834,236"/>
+<polyline class="w" points="816,241 830,241"/>
+<polyline class="w" points="820,246 826,246"/>
+<polyline class="w" points="670,320 705,320"/>
+<rect x="705" y="313" width="40" height="14" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="725" y="308" class="v" text-anchor="middle">R6 4.7 kΩ</text>
+<polyline class="w" points="745,320 900,320"/>
+<circle cx="830" cy="320" r="3.5" class="pin"/>
+<polyline class="w" points="830,320 830,342"/>
+<polyline class="w" points="816,342 844,342"/>
+<polyline class="w" points="816,350 844,350"/>
+<polyline class="w" points="830,350 830,372"/>
+<polyline class="w" points="819,372 841,372"/>
+<polyline class="w" points="823,377 837,377"/>
+<polyline class="w" points="827,382 833,382"/>
+<text x="812" y="352" class="v" text-anchor="end">C1 470 nF</text>
+<rect x="900" y="50" width="180" height="412" rx="8" class="box"/>
+<text x="990" y="80" class="t" text-anchor="middle">Xiegu XPA125B</text>
+<text x="990" y="98" class="s" text-anchor="middle">ACC socket (6-pin mini-DIN)</text>
+<circle cx="900" cy="130" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="912" y="134" class="v" text-anchor="start">2  PTT in</text>
+<text x="912" y="150" class="s" text-anchor="start">(grounded = TX)</text>
+<text x="912" y="166" class="warn" text-anchor="start">never put ≥3.2 V on it</text>
+<circle cx="900" cy="320" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="912" y="324" class="v" text-anchor="start">3  band voltage in</text>
+<circle cx="900" cy="410" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="912" y="414" class="v" text-anchor="start">6  GND</text>
+<polyline class="w" points="900,410 870,410 870,424"/>
+<polyline class="w" points="859,424 881,424"/>
+<polyline class="w" points="863,429 877,429"/>
+<polyline class="w" points="867,434 873,434"/>
+<text x="912" y="436" class="s" text-anchor="start">1, 5: not connected</text>
+<text x="912" y="451" class="s" text-anchor="start">4: ALC (not used)</text>
+<text x="24" y="486" class="v" text-anchor="start">All grounds are common: the D1 Mini's GND, the Hermes-Lite (EXTTR shell, DB1 pin 13) and the amp (ACC pin 6).</text>
+<text x="24" y="508" class="v" text-anchor="start">Q1: 2N2222 (or 2N3904, BC547). R5 holds the amp in receive while the D1 Mini boots or resets (D1 floats then).</text>
+<text x="24" y="530" class="v" text-anchor="start">The Hermes-Lite's UART goes straight to D6: normal serial at 2.5 V. R1: the D1 Mini already has 10 kΩ on D3; R1 firms it up.</text>
+<text x="24" y="574" class="v" text-anchor="start">DS1: Schottky, cathode (band) to EXTTR. The radio can pull D3 low, but the line can't feed current into the board when it's unpowered.</text>
+<text x="24" y="552" class="v" text-anchor="start">R6/C1 smooth the 30 kHz PWM into a steady band voltage (settles in about 11 ms).</text>
+</svg>

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>XPA125B</title>
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--text:#e6e9ee;--dim:#8b94a3;--accent:#4f9dff;--rx:#2fbf71;--tx:#ff4d4f;--warn:#f0a020;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:light){:root{--bg:#f3f5f8;--card:#fff;--line:#e1e5eb;--text:#151a21;--dim:#667085;--accent:#1f6feb}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.3px}
+header .sp{flex:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block}
+.dot.ok{background:var(--rx)}.dot.bad{background:var(--tx)}
+.meta{color:var(--dim);font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 12px;font-weight:600}
+.wide{grid-column:1/-1}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.pill{min-width:132px;text-align:center;padding:18px 10px;border-radius:14px;font-size:34px;font-weight:800;letter-spacing:.06em;background:color-mix(in srgb,var(--rx) 16%,transparent);color:var(--rx);border:2px solid var(--rx);transition:background .08s,color .08s,border-color .08s}
+.pill.tx{background:var(--tx);color:#fff;border-color:var(--tx);box-shadow:0 0 28px color-mix(in srgb,var(--tx) 55%,transparent)}
+.pill.off{color:var(--dim);border-color:var(--line);background:transparent}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.sub{color:var(--dim);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.kv dt{color:var(--dim)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;color:var(--text);padding:10px 6px;font:inherit;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.bands{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.bands button{padding:8px 0}
+button,.btn{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--tx)}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.switch input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;cursor:pointer;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--accent)}.switch input:checked::after{left:19px}
+.banner{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);align-items:center;gap:10px}
+.banner.show{display:flex}
+.speed{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.speed .box{border:1px solid var(--line);border-radius:12px;padding:12px}
+.speed .num{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--dim);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-family:var(--mono)}th.n{text-align:right}
+.ev{max-height:420px;overflow:auto}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;border:1px solid var(--line)}
+.tag.up{color:var(--tx);border-color:color-mix(in srgb,var(--tx) 50%,transparent)}
+.tag.down{color:var(--rx);border-color:color-mix(in srgb,var(--rx) 50%,transparent)}
+.tag.bad{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.mono{font-family:var(--mono)}
+#settings{display:none}
+body.settings #settings{display:grid}
+body.settings #live{display:none}
+label.f{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number]{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.msg{min-height:20px;margin-top:10px;font-size:14px}
+.msg.err{color:var(--tx)}.msg.ok{color:var(--rx)}
+progress{width:100%;margin-top:10px}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="wsdot" title="live connection"></span>
+  <h1>XPA125B</h1>
+  <span class="meta" id="hdr"></span>
+  <span class="sp"></span>
+  <button id="navbtn" onclick="toggleSettings()">Settings</button>
+</header>
+
+<main id="live">
+  <section class="card">
+    <h2>Amplifier</h2>
+    <div class="hero">
+      <div class="pill" id="pill">RX</div>
+      <div>
+        <div class="big" id="band">—</div>
+        <div class="mono" id="freq">—</div>
+        <div class="sub" id="bandnote"></div>
+      </div>
+    </div>
+    <dl class="kv" style="margin-top:14px">
+      <dt>Keyed by</dt><dd id="by">—</dd>
+      <dt>TX time</dt><dd id="txt">—</dd>
+      <dt>TX line (D3)</dt><dd id="line">—</dd>
+    </dl>
+    <div class="banner" id="lock"><span id="locktxt"></span><span class="sp" style="flex:1"></span><button onclick="ctl({clear_lockout:true})">Clear</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Mode</h2>
+    <div class="seg" id="modes">
+      <button data-m="hermes">Hermes</button><button data-m="rigctl">rigctl</button><button data-m="manual">Manual</button><button data-m="none">Off</button>
+    </div>
+    <div class="row" id="hybridrow">
+      <label class="switch"><input type="checkbox" id="hybrid"> Hybrid</label>
+      <span class="sub">PTT from the TX line, frequency from rigctl</span>
+    </div>
+    <div id="bandrow">
+      <div class="bands" id="bands"></div>
+    </div>
+    <p class="sub" id="modehint" style="margin-bottom:0"></p>
+  </section>
+
+  <section class="card" id="rigcard">
+    <h2>rigctl link</h2>
+    <dl class="kv" id="rig"></dl>
+  </section>
+
+  <section class="card" id="hermescard">
+    <h2>Hermes-Lite UART</h2>
+    <dl class="kv" id="hermes"></dl>
+  </section>
+
+  <section class="card wide">
+    <h2>Amp switching speed</h2>
+    <div class="speed">
+      <div class="box"><div class="sub">Last RX → TX</div><div class="num" id="lastOn">—</div><div class="sub" id="lastOnD"></div></div>
+      <div class="box"><div class="sub">Last TX → RX</div><div class="num" id="lastOff">—</div><div class="sub" id="lastOffD"></div></div>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>Since boot</th><th class="n">Count</th><th class="n">Min</th><th class="n">Avg</th><th class="n">Max</th></tr></thead>
+      <tbody id="stats"></tbody>
+    </table>
+    <p class="hint" id="speedhint"></p>
+    <div class="row"><button onclick="ctl({reset_stats:true});evs=[];drawEvents()">Reset figures</button></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Transitions</h2>
+    <div class="ev"><table>
+      <thead><tr><th>Time</th><th>Change</th><th>Source</th><th class="n">Switch</th><th>Detail</th></tr></thead>
+      <tbody id="events"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Board</h2>
+    <dl class="kv" id="board"></dl>
+  </section>
+</main>
+
+<main id="settings">
+  <section class="card">
+    <h2>WiFi</h2>
+    <label class="f">Network name (SSID)</label><input type="text" id="s_wifi_ssid" maxlength="32" autocomplete="off">
+    <label class="f">Password</label><input type="password" id="s_wifi_password" maxlength="63" autocomplete="new-password">
+    <div class="hint" id="wifihint"></div>
+    <label class="f">Hostname</label><input type="text" id="s_hostname" maxlength="32">
+    <div class="hint">Reach the board at <span class="mono" id="mdnsname"></span>. Changing WiFi or the hostname restarts it.</div>
+  </section>
+
+  <section class="card">
+    <h2>rigctl</h2>
+    <div class="grid2">
+      <div><label class="f">Host or IP</label><input type="text" id="s_rigctl_host" maxlength="63" placeholder="192.168.1.20"></div>
+      <div><label class="f">Port</label><input type="number" id="s_rigctl_port" min="1" max="65535"></div>
+      <div><label class="f">Timeout (ms)</label><input type="number" id="s_rigctl_timeout_ms" min="50" max="10000"></div>
+      <div><label class="f">Least gap between PTT polls (ms)</label><input type="number" id="s_rigctl_gap_ms" min="0" max="1000"></div>
+      <div><label class="f">Frequency and mode every (ms)</label><input type="number" id="s_rigctl_slow_ms" min="50" max="10000"></div>
+    </div>
+    <div class="hint">hl2trx's CAT port is 4532 by default. The default 50 ms (about 20 polls a second) sees a change within ~50 ms plus half a round trip; 0 polls again as soon as each reply arrives (hundreds a second). With no reply within the timeout the link is reset, and if rigctl had keyed the amp it is unkeyed.</div>
+  </section>
+
+  <section class="card">
+    <h2>PTT and protection</h2>
+    <div class="grid2">
+      <div><label class="f">TX line debounce (ms)</label><input type="number" id="s_debounce_ms" min="0" max="500"></div>
+      <div><label class="f">TX → RX delay (ms)</label><input type="number" id="s_tx_to_rx_delay_ms" min="0" max="2000"></div>
+      <div><label class="f">TX time limit (s, 0 = none)</label><input type="number" id="s_tx_limit_s" min="0" max="3600"></div>
+      <div><label class="f">Lockout after the limit (s)</label><input type="number" id="s_tx_block_s" min="0" max="3600"></div>
+    </div>
+    <div class="hint">Keying is immediate (the first edge). A release is acted on once the line has stayed released for the debounce time, timed by hardware, so bounces and glitches can't make the amp chatter and a release can't be missed. The TX → RX delay is added after that.</div>
+  </section>
+
+  <section class="card">
+    <h2>Security</h2>
+    <label class="f">Admin password</label><input type="password" id="s_admin_password" maxlength="64" autocomplete="new-password">
+    <div class="hint" id="adminhint"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="row" style="margin-top:0"><button class="primary" onclick="saveSettings()">Save settings</button><button onclick="toggleSettings()">Back</button></div>
+    <div class="msg" id="smsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Backup and restore</h2>
+    <div class="row" style="margin-top:0"><a class="btn" href="/api/backup" download>Download backup</a><label class="btn">Restore…<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+    <div class="hint">The backup leaves out the passwords; a restore keeps the ones the board has.</div>
+    <div class="msg" id="rmsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Firmware</h2>
+    <div class="row" style="margin-top:0"><label class="btn">Upload firmware (.bin)…<input type="file" id="fw" accept=".bin" hidden></label></div>
+    <progress id="fwprog" value="0" max="100" hidden></progress>
+    <div class="hint">The amp is unkeyed and held off during the update; the board restarts when it's done.</div>
+    <div class="msg" id="fmsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Board</h2>
+    <div class="row" style="margin-top:0"><button onclick="post('/api/reboot').then(()=>say('smsg','Restarting…',true))">Restart</button><button class="danger" onclick="factory()">Factory reset</button></div>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const BANDS=[160,80,60,40,30,20,17,15,12,11,10,6];
+let S=null,evs=[],bootAt=0,settingsLoaded=false;
+
+function fmtUs(us){if(us==null||isNaN(us))return'—';if(us<1000)return us.toFixed(us<10?2:1)+' µs';if(us<1e6)return(us/1000).toFixed(us<1e4?2:1)+' ms';return(us/1e6).toFixed(2)+' s'}
+function fmtHz(hz){if(!hz)return'—';const s=String(hz).padStart(7,'0');const mhz=s.slice(0,-6),k=s.slice(-6,-3),h=s.slice(-3);return mhz+'.'+k+' '+h+' MHz'}
+function fmtDur(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function fmtUp(s){const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+'d ':'')+h+'h '+m+'m'}
+function clock(t){const d=new Date(bootAt+t);return d.toLocaleTimeString([], {hour12:false})+'.'+String(d.getMilliseconds()).padStart(3,'0')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function kv(el,rows){el.innerHTML=rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+v+'</dd>').join('')}
+function say(id,text,ok){const m=$(id);m.textContent=text;m.className='msg '+(ok?'ok':'err')}
+
+async function post(url,body){
+  const r=await fetch(url,{method:'POST',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  return j;
+}
+function ctl(o){post('/api/control',o).catch(e=>alertMsg(e.message))}
+function alertMsg(t){$('modehint').textContent=t}
+
+// ---------- live view
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m)ctl({mode:m})};
+$('hybrid').onchange=e=>ctl({hybrid:e.target.checked});
+$('bands').innerHTML=BANDS.map(b=>'<button data-b="'+b+'">'+b+'</button>').join('');
+$('bands').onclick=e=>{const b=+e.target.dataset.b;if(b)ctl({manual_band:S&&S.manual_band===b?0:b})};
+
+function draw(){
+  if(!S)return;
+  const s=S;
+  bootAt=Date.now()-s.up*1000;
+  const pill=$('pill');
+  pill.textContent=s.out?'TX':(s.mode==='none'?'OFF':'RX');
+  pill.className='pill'+(s.out?' tx':(s.mode==='none'?' off':''));
+  $('band').textContent=s.band?s.band+' m':'No band';
+  $('freq').textContent=s.mode==='manual'?'set by hand':fmtHz(s.hz)+(s.rig.mode&&s.mode==='rigctl'?'  '+s.rig.mode:'');
+  $('bandnote').textContent=s.band_wanted!==s.band?(s.band_wanted?'Changing to '+s.band_wanted+' m once unkeyed':'Frequency outside the amp\'s bands: TX refused once unkeyed'):(s.band?'':'TX is refused until the band is known');
+  $('by').textContent=s.out?s.by+(s.releasing?' (releasing)':''):'—';
+  $('txt').textContent=s.out?fmtDur(s.tx_ms)+(s.limit_s?' of '+fmtDur(s.limit_s*1000):''):'—';
+  $('line').textContent=s.line?'asserted (TX)':'idle';
+  $('lock').classList.toggle('show',s.lock_ms>0);
+  $('locktxt').textContent='TX time limit reached: locked out for '+Math.ceil(s.lock_ms/1000)+' s';
+  for(const b of $('modes').children)b.classList.toggle('on',b.dataset.m===s.mode);
+  $('hybridrow').style.display=s.mode==='rigctl'?'':'none';
+  $('hybrid').checked=s.hybrid;
+  $('bandrow').style.display=s.mode==='manual'?'':'none';
+  for(const b of $('bands').children)b.classList.toggle('on',+b.dataset.b===s.manual_band);
+  const hint={hermes:'Band from the Hermes-Lite\'s FA frames (D6), PTT from the TX line (D3).',rigctl:s.hybrid?'Frequency from rigctl, PTT from the TX line (D3): the fastest and safest.':'Frequency and PTT from rigctl, polled continuously.',manual:'Band chosen here, PTT from the TX line (D3). The amp\'s band doesn\'t follow the radio: make sure it matches before transmitting.',none:'The amp is never keyed and its band voltage is off.'}[s.mode];
+  $('modehint').textContent=hint||'';
+  $('hdr').textContent=(s.wifi.conn?s.wifi.host+'.local · '+s.wifi.ip+' · '+s.wifi.rssi+' dBm':(s.wifi.ap?'setup AP '+s.wifi.ap_ssid+' · '+s.wifi.ap_ip:'WiFi down'))+' · up '+fmtUp(s.up);
+  // speed
+  const st=s.stats,est=s.isr_est_us;
+  const row=(name,o,note)=>'<tr><td>'+name+(note?' <span class="sub">'+note+'</span>':'')+'</td><td class="n">'+o.n+'</td><td class="n">'+(o.n?fmtUs(o.min):'—')+'</td><td class="n">'+(o.n?fmtUs(o.avg):'—')+'</td><td class="n">'+(o.n?fmtUs(o.max):'—')+'</td></tr>';
+  $('stats').innerHTML=row('TX line RX → TX',st.line_on)+row('TX line TX → RX',st.line_off,'after the '+(s.debounce_ms+s.delay_ms)+' ms hold')+row('rigctl RX → TX',st.rig_on,'reply → output')+row('rigctl TX → RX',st.rig_off,'reply → output')+row('rigctl detection',st.rig_detect,'≤ poll interval + ½ RTT');
+  $('speedhint').textContent='TX line figures run from the interrupt handler starting to the output pin changing (releases: from the end of the hold), measured with the CPU cycle counter at '+s.cpu_mhz+' MHz. Add about '+fmtUs(est)+' for the chip to enter the interrupt (an estimate, not measured). rigctl figures run from the reply arriving to the output changing; the detection row is how late the radio\'s change could have been seen.';
+  // links
+  const r=s.rig;
+  $('rigcard').style.display=s.mode==='rigctl'?'':'none';
+  kv($('rig'),[
+    ['Server',esc(r.host||'(not set)')+':'+r.port],
+    ['State',r.conn?'<span class="tag down">connected</span>':'<span class="tag bad">'+(r.on?'connecting':'off')+'</span>'],
+    ['Radio PTT',r.ptt<0?'—':(r.ptt?'TX':'RX')+(s.hybrid?' <span class="sub">(not used: hybrid)</span>':'')],
+    ['PTT polls',s.hybrid?'off (hybrid)':r.pps.toFixed(0)+' /s · every '+fmtUs(r.int)],
+    ['Round trip',fmtUs(r.rtt)+' · avg '+fmtUs(r.rtt_avg)],
+    ['Last reply',r.age<0?'—':fmtUs(r.age*1000)+' ago'],
+    ['Radio mode',esc(r.mode||'—')+(r.pb?' · '+(r.pb/1000).toFixed(1)+' kHz filter':'')],
+    ['Timeouts / errors',r.timeouts+' / '+r.errors+' · '+r.connects+' connects'],
+    ['Last problem',esc(r.err||'—')]]);
+  const h=s.hermes;
+  $('hermescard').style.display=s.mode==='hermes'?'':'none';
+  kv($('hermes'),[['Frames',h.frames],['Malformed',h.errors],['Last frame',h.age<0?'—':fmtUs(h.age*1000)+' ago']]);
+  kv($('board'),[['WiFi',s.wifi.conn?esc(s.wifi.ssid)+' · '+s.wifi.rssi+' dBm':(s.wifi.ap?'setup AP':'down')],['Address',s.wifi.conn?s.wifi.ip+' · '+esc(s.wifi.host)+'.local':s.wifi.ap_ip],['Free memory',(s.heap/1024).toFixed(1)+' KB'],['CPU',s.cpu_mhz+' MHz'],['Up',fmtUp(s.up)],['Events dropped',s.dropped]]);
+}
+
+function evDetail(e){
+  const p=[];
+  if(e.res==='refused')p.push('<span class="tag bad">refused: '+esc(e.why)+'</span>');
+  if(e.res==='bounce')p.push('<span class="tag bad">bounce ignored</span>');
+  if(e.res==='held')p.push('<span class="tag">keyed again before the release: stayed on</span>');
+  if(e.dly)p.push('after the '+e.dly+' ms hold');
+  if(e.src==='rigctl'&&e.res==='switched'){p.push('seen ≤ '+fmtUs(e.stale+e.rtt/2)+' · poll '+fmtUs(e.stale)+' · RTT '+fmtUs(e.rtt))}
+  if(e.src==='line'&&e.res==='switched')p.push('+~'+fmtUs(S?S.isr_est_us:0)+' entry');
+  return p.join(' ');
+}
+function drawEvents(){
+  $('events').innerHTML=evs.slice().reverse().map(e=>'<tr><td class="mono">'+clock(e.t)+'</td><td><span class="tag '+(e.on?'up':'down')+'">'+(e.on?'RX → TX':'TX → RX')+'</span></td><td>'+e.src+'</td><td class="n">'+(e.res==='switched'||e.res==='held'?fmtUs(e.sw):'—')+'</td><td>'+evDetail(e)+'</td></tr>').join('')||'<tr><td colspan="5" class="sub">No transitions yet.</td></tr>';
+  const last=on=>{for(let i=evs.length-1;i>=0;i--){const e=evs[i];if(e.on===on&&e.res==='switched')return e}};
+  for(const[on,id]of[[true,'lastOn'],[false,'lastOff']]){const e=last(on);$(id).textContent=e?fmtUs(e.sw):'—';$(id+'D').textContent=e?e.src+' · '+clock(e.t)+(e.src==='rigctl'?' · seen ≤ '+fmtUs(e.stale+e.rtt/2):''):''}
+}
+function showLast(){const e=evs[evs.length-1];if(e&&e.on&&e.res==='switched')$('pill').classList.add('tx')}
+
+let ws,retry=500;
+function connect(){
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+  ws.onopen=()=>{$('wsdot').className='dot ok';retry=500};
+  ws.onclose=()=>{$('wsdot').className='dot bad';setTimeout(connect,retry);retry=Math.min(retry*2,5000)};
+  ws.onmessage=m=>{
+    const j=JSON.parse(m.data);
+    if(j.type==='hello'){S=j.state;evs=j.history||[];draw();drawEvents()}
+    else if(j.type==='state'){S=j.state;draw()}
+    else if(j.type==='event'){evs.push(j.event);if(evs.length>60)evs.shift();drawEvents();showLast()}
+  };
+}
+connect();
+
+// ---------- settings
+const FIELDS=['wifi_ssid','hostname','rigctl_host','rigctl_port','rigctl_timeout_ms','rigctl_gap_ms','rigctl_slow_ms','debounce_ms','tx_to_rx_delay_ms','tx_limit_s','tx_block_s'];
+function toggleSettings(){document.body.classList.toggle('settings');const on=document.body.classList.contains('settings');$('navbtn').textContent=on?'Live':'Settings';if(on)loadSettings()}
+async function loadSettings(){
+  const r=await fetch('/api/settings');if(!r.ok){say('smsg','Could not load the settings (HTTP '+r.status+')');return}
+  const s=await r.json();
+  for(const f of FIELDS)$('s_'+f).value=s[f];
+  $('s_wifi_password').value='';$('s_admin_password').value='';
+  $('s_wifi_password').placeholder=s.wifi_password_set?'(unchanged)':'(none)';
+  $('wifihint').textContent=s.wifi_password_set?'Leave the password empty to keep the current one.':'';
+  $('s_admin_password').placeholder=s.admin_password_set?'(unchanged)':'(none)';
+  $('adminhint').textContent=s.admin_password_set?'Changes and firmware uploads need this password (user admin). Leave empty to keep it; enter a single space to remove it.':'Without one, anyone on the network can change settings and upload firmware. Set one to require it (user admin).';
+  $('mdnsname').textContent=s.hostname+'.local';
+  settingsLoaded=true;
+}
+async function saveSettings(){
+  const o={};
+  for(const f of FIELDS){const el=$('s_'+f);o[f]=el.type==='number'?Number(el.value):el.value.trim()}
+  const wp=$('s_wifi_password').value;if(wp)o.wifi_password=wp;
+  const ap=$('s_admin_password').value;if(ap)o.admin_password=ap===' '?'':ap;
+  try{const j=await post('/api/settings',o);say('smsg',j.restart?'Saved. The board is restarting on the new network settings…':'Saved.',true);loadSettings()}
+  catch(e){say('smsg',e.message)}
+}
+$('restore').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const o=JSON.parse(await f.text());delete o.version;const j=await post('/api/settings',o);say('rmsg',j.restart?'Restored; the board is restarting.':'Restored.',true);loadSettings()}
+  catch(err){say('rmsg','Restore failed: '+err.message)}
+  e.target.value='';
+};
+$('fw').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const fd=new FormData();fd.append('firmware',f,f.name);
+  const x=new XMLHttpRequest();const p=$('fwprog');p.hidden=false;p.value=0;
+  x.upload.onprogress=ev=>{if(ev.lengthComputable)p.value=ev.loaded/ev.total*100};
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(_){}
+    if(x.status===200){say('fmsg','Uploaded. The board is restarting…',true);setTimeout(()=>location.reload(),9000)}else say('fmsg','Update failed: '+(j.error||'HTTP '+x.status))};
+  x.onerror=()=>say('fmsg','Upload failed: connection lost');
+  x.open('POST','/api/update');x.send(fd);e.target.value='';
+};
+function factory(){if(confirm('Erase all settings (WiFi included) and restart? The board will start its setup access point.'))post('/api/factory-reset').then(()=>say('smsg','Erased; restarting.',true)).catch(e=>say('smsg',e.message))}
+</script>
+</body>
+</html>
