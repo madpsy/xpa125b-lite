@@ -191,3 +191,7 @@ than through a dock. Later updates can go over WiFi from the settings page.
 
 Unit tests for the pure logic (frequency to band, the FA parser, rigctl reply framing, the PTT gate, the TX limit) run
 on the host: `./test/run.sh`.
+
+## Licence
+
+GNU General Public License v3.0: see [LICENSE](LICENSE).
